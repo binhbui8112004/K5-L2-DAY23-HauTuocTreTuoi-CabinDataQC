@@ -27,19 +27,19 @@
 - Bẫy `ear_thap_do_kinh` (cab_9002 đeo kính, EAR mở ~0,22) không bị cờ. Thử ngưỡng chung 0,2 thì ra 3 đoạn cờ nhầm ở cab_9002, còn ngưỡng theo clip ra 0.
 - Ở bản nháp đầu, `lech_kich_ban` cờ nhầm 2 clip (cab_9002 thiếu một sự kiện, cab_9004 thừa một sự kiện chớp mắt), vì hai lỗi này đã có cờ TODO-3 và `su_kien_qua_ngan`. Tôi sửa bằng điều kiện "lệch cả events lẫn nhãn frame", sau đó không còn cờ nhầm.
 
-**Lô chấm `CAB-B01`:** 11 cờ DMS trong `ket-qua/report_CAB-B01.csv`. Tôi đã mở cả 11 cờ bằng `src/xem.py ear` và `src/xem.py dms`, ghi thành `I-014`–`I-024` trong `ket-qua/issue_list.csv` kèm ảnh trong `ket-qua/issue/`. Kết quả: 11/11 cờ trỏ tới lỗi thật, 0 cờ hợp lệ. Các cờ gom về 9 lỗi gốc, vì `I-014`/`I-015` và `I-018`/`I-019` là cùng một lỗi nhìn từ hai quy tắc.
+**Lô chấm `CAB-B01`:** 11 cờ DMS trong `ket-qua/report_CAB-B01.csv`. Tôi đã mở cả 11 cờ bằng `src/xem.py ear` và `src/xem.py dms`, ghi thành `I-DMS-01`–`I-DMS-11` trong `ket-qua/issue_list.csv` kèm ảnh trong `ket-qua/issue/`. Kết quả: 11/11 cờ trỏ tới lỗi thật, 0 cờ hợp lệ. Các cờ gom về 9 lỗi gốc, vì `I-DMS-01`/`I-DMS-02` và `I-DMS-05`/`I-DMS-06` là cùng một lỗi nhìn từ hai quy tắc.
 
 | Issue | Clip · đoạn | Quy tắc | Kết luận sau khi mở ảnh |
 |---|---|---|---|
-| I-014, I-015 | cab_1001 · 286-348 / 226-288 | su_kien_vs_frame, frame_thieu_su_kien | Sự kiện yawn dòng 3 đặt lệch ~60 frame, cần dời về 226-288 |
-| I-016 | cab_1003 · 230-277 | frame_thieu_su_kien | Nhắm mắt 1,6 s mà không có sự kiện (DMS-03 kỳ vọng 2 sự kiện) |
-| I-017 | cab_1003 · 154-171 | ear_vs_nhan | Lóa kính: mắt vẫn mở, nhãn đúng, **điểm** mattrai sai, cần sửa điểm |
-| I-018, I-019 | cab_1004 · 92-109 | su_kien_vs_frame, ear_vs_nhan | Mắt nhắm thật mà ghi `eye=open`, **nhãn** sai, cần sửa eye=closed |
-| I-020 | cab_1004 · 300-304 | gia_tri_khong_hop_le | `gaze` trống 5 frame |
-| I-021 | cab_1007 · 150-194 | chong_lan | Dòng 10 trùng dòng 9 và kéo lố sang lúc mắt đã mở |
-| I-022 | cab_1008 · 124-175 | mar_vs_nhan (+) | Ngáp thật (MAR ~0,95) bị gán talk/closed |
-| I-023 | cab_1002 · 120-269 | end_nho_hon_start | Sự kiện phone gõ đảo start/end |
-| I-024 | cab_1005 · 141-146 | su_kien_qua_ngan | Chớp mắt 6 frame bị gán eyes_closed |
+| I-DMS-01, I-DMS-02 | cab_1001 · 286-348 / 226-288 | su_kien_vs_frame, frame_thieu_su_kien | Sự kiện yawn dòng 3 đặt lệch ~60 frame, cần dời về 226-288 |
+| I-DMS-03 | cab_1003 · 230-277 | frame_thieu_su_kien | Nhắm mắt 1,6 s mà không có sự kiện (DMS-03 kỳ vọng 2 sự kiện) |
+| I-DMS-04 | cab_1003 · 154-171 | ear_vs_nhan | Lóa kính: mắt vẫn mở, nhãn đúng, **điểm** mattrai sai, cần sửa điểm |
+| I-DMS-05, I-DMS-06 | cab_1004 · 92-109 | su_kien_vs_frame, ear_vs_nhan | Mắt nhắm thật mà ghi `eye=open`, **nhãn** sai, cần sửa eye=closed |
+| I-DMS-07 | cab_1004 · 300-304 | gia_tri_khong_hop_le | `gaze` trống 5 frame |
+| I-DMS-08 | cab_1007 · 150-194 | chong_lan | Dòng 10 trùng dòng 9 và kéo lố sang lúc mắt đã mở |
+| I-DMS-09 | cab_1008 · 124-175 | mar_vs_nhan (+) | Ngáp thật (MAR ~0,95) bị gán talk/closed |
+| I-DMS-10 | cab_1002 · 120-269 | end_nho_hon_start | Sự kiện phone gõ đảo start/end |
+| I-DMS-11 | cab_1005 · 141-146 | su_kien_qua_ngan | Chớp mắt 6 frame bị gán eyes_closed |
 
 **Kiểm tay ngoài cờ (gửi Bình cho Mục 2 của Ô 4):** tôi mở biểu đồ EAR/MAR và nhãn frame của 4 clip hoặc đoạn không có cờ TODO-3/4: cab_1002 (ngoài đoạn phone), cab_1005, cab_1006 và 2 đoạn phone của cab_1008. Đối chiếu nhãn `eye`, `mouth`, `gaze`, `head` với EAR/MAR và ảnh frame thì không thấy lỗi DMS lọt (0/4). Riêng cab_1006 (camera táp-lô, `head=up` ở frame 119-190) có EAR tụt từ ~0,30 xuống ~0,22. Đây là do góc nhìn khi ngẩng đầu, không phải nhắm mắt, nên hợp lệ. EAR vẫn > 45% mức mở nên script không cờ là đúng. Bằng chứng: `ket-qua/issue/xem_cab_1006_ear.png`, `ket-qua/issue/xem_cab_1006_f180.png`.
 
