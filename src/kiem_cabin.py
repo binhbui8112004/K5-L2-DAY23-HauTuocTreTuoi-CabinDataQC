@@ -236,7 +236,39 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    bat = defaultdict(lambda: defaultdict(list))       # (quy_tac, clip) -> {frame: [chi tiết]}
+    for (clip, frame), rows in sorted(L["diem"].items()):
+        theo_group = defaultdict(list)
+        for r in rows:
+            theo_group[r["group"]].append(r)
+        for g, rs in theo_group.items():
+            dem = Counter(int(r["point_id"]) for r in rs)
+            # (1) Point ID lặp trong cùng group
+            lap = sorted(p for p, n in dem.items() if n > 1)
+            if lap:
+                bat[("trung_point_id", clip)][frame].append(f"{g}: lặp {lap}")
+            # (2) skeleton thiếu hẳn: không có dòng nào của mọi điểm trong skeleton
+            for sk, ps in SKELETON.items():
+                if not any(p in dem for p in ps):
+                    bat[("thieu_skeleton", clip)][frame].append(f"{g}: {sk}")
+            # (3) vừa Occluded vừa Outside
+            oo = sorted(int(r["point_id"]) for r in rs if r["occluded"] == "1" and r["outside"] == "1")
+            if oo:
+                bat[("occ_va_out", clip)][frame].append(f"{g}: điểm {oo}")
+            # (4) trái/phải THEO ẢNH (chỉ điểm có toạ độ, không Outside)
+            xs = defaultdict(list)
+            for r in rs:
+                if r["x"] != "" and r["outside"] == "0":
+                    xs[r["skeleton"]].append(float(r["x"]))
+            tb = {sk: statistics.mean(v) for sk, v in xs.items() if v}
+            dao = [f"{a}>={b}" for a, b in (("mattrai", "matphai"), ("longmaytrai", "longmayphai"))
+                   if a in tb and b in tb and tb[a] >= tb[b]]
+            if dao:
+                bat[("dao_trai_phai", clip)][frame].append(f"{g}: x " + ", ".join(dao))
+    for (qt, clip), fr in sorted(bat.items()):
+        for s, t in gop_frame(fr):
+            mau = fr[s][0]
+            flag("dms", clip, f"{s}-{t}", qt, "cao", "Bài 3", f"{t - s + 1} frame; f{s} {mau}")
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -295,7 +327,45 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    for clip, frs in L["frames"].items():
+        ngoai, nhay, doc = defaultdict(list), defaultdict(list), defaultdict(list)
+        chuan = {}                                      # frame -> {point: toạ độ chuẩn hoá theo hộp mặt}
+        for fr in frs:
+            f = int(fr["frame"])
+            x1, y1, x2, y2 = (float(fr[k]) for k in ("face_x1", "face_y1", "face_x2", "face_y2"))
+            w = x2 - x1
+            d = diem_dung_duoc(L, clip, f)
+            # (a) điểm Visible/Occluded có toạ độ nằm ngoài hộp mặt
+            ra = sorted(p for p, (x, y) in d.items() if not (x1 <= x <= x2 and y1 <= y <= y2))
+            if ra:
+                ngoai[f].append(f"điểm {ra}")
+            if w > 0:   # trừ chuyển động của cả khuôn mặt, đơn vị = bề rộng mặt
+                chuan[f] = {p: ((x - x1) / w, (y - y1) / w) for p, (x, y) in d.items()}
+            # (c) thứ tự dọc: mắt (14–29) < mũi (10–13) < miệng (30–49) theo y ảnh
+            def ty(ps):
+                v = [d[p][1] for p in ps if p in d]
+                return statistics.mean(v) if v else None
+            mat, mui, mieng = ty(range(14, 30)), ty(range(10, 14)), ty(range(30, 50))
+            if None not in (mat, mui, mieng) and not (mat < mui < mieng):
+                doc[f].append(f"y mắt={mat:.0f} mũi={mui:.0f} miệng={mieng:.0f}")
+        # (b) skeleton nhảy: >= nửa số điểm của skeleton dịch > 10% bề rộng mặt so với frame trước
+        #     rồi quay lại ở frame sau (gai 1 frame). Đổi trạng thái kéo dài (đảo trái/phải) hay một
+        #     điểm lạc (diem_ngoai_hop) không tính là nhảy skeleton.
+        for f in sorted(chuan):
+            a, b, c = chuan.get(f - 1), chuan[f], chuan.get(f + 1)
+            if a is None or c is None:
+                continue
+            lech = []
+            for sk, ps in SKELETON.items():
+                ps = [p for p in ps if p in a and p in b and p in c]
+                ra = [p for p in ps if math.dist(a[p], b[p]) > 0.10 and math.dist(a[p], c[p]) <= 0.10]
+                if ps and 2 * len(ra) >= len(ps):
+                    lech.append(sk)
+            if lech:
+                nhay[f].append(f"{lech} nhảy >10% bề rộng mặt rồi quay lại")
+        for qt, muc, fr in (("diem_ngoai_hop", "tb", ngoai), ("nhay_diem", "tb", nhay), ("thu_tu_doc", "thap", doc)):
+            for s, t in gop_frame(fr):
+                flag("dms", clip, f"{s}-{t}", qt, muc, "Bài 3", f"{t - s + 1} frame; f{s} {fr[s][0]}")
 
 # =====================================================================
 def main():
