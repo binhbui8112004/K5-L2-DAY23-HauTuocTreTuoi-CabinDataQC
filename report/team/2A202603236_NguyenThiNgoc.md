@@ -20,6 +20,18 @@ Chi tiết cách viết quy tắc:
 - **Nhảy điểm.** Toạ độ được chuẩn hoá theo hộp mặt để trừ chuyển động đầu. Một skeleton chỉ bị cờ khi ít nhất nửa số điểm dịch > 10% bề rộng mặt **và quay lại** ở frame sau. Bản đầu chỉ so với frame trước nên cờ nhầm 3 lần trên lô luyện: biên vào/ra đoạn đảo trái/phải (f160, f191 cab_9002) và một điểm lạc đơn lẻ (f260 cab_9004, đã là `diem_ngoai_hop`). Bản sau còn 0 cờ nhầm.
 - **Thứ tự dọc** chỉ để mức `thap`, vì mặt ngửa với camera táp-lô là hợp lệ.
 
+## Kiểm chéo cho Phạm Võ Quang Hưng (TODO-3/4)
+
+Kiểm trên bản tích hợp cuối `7726d14`:
+
+- **Mã quy tắc và vị trí:** `su_kien_vs_frame`, `frame_thieu_su_kien`, `gia_tri_khong_hop_le`, `chong_lan`, `ear_vs_nhan`, `mar_vs_nhan`, `lech_kich_ban` đều khớp `docs/ma-quy-tac.md`. Vị trí ghi dạng `a-b`. `lech_kich_ban` là cờ cấp clip nên để trống vị trí.
+- **Ngưỡng EAR theo từng clip:** code lấy trung vị EAR ở các frame `eye=open` của chính clip, xét riêng từng mắt, cờ khi EAR < 45% và kéo dài ≥ 5 frame. Code không có ngưỡng cứng 0,2. Tôi tự tính lại EAR mattrai từng clip:
+  - Clip đeo kính có mức mở thấp: cab_9002 ~0,216 và cab_1003 ~0,210. Các clip khác ~0,29–0,31.
+  - Phép tính độc lập ra cùng 2 đoạn cờ trên CAB-B01 như report (cab_1003 154–171 và cab_1004 92–109).
+  - Ghi chú: trên hai lô này, ngưỡng 0,2 cũng ra cùng số đoạn, vì EAR lúc mở của clip đeo kính vẫn nhỉnh hơn 0,2. Ngưỡng theo clip vẫn cần giữ cho lô có người đeo kính EAR mở < 0,2.
+- **Mở ảnh 2 cờ EAR:** cab_1003 f160 có vệt lóa trên tròng kính trái ảnh, mắt vẫn mở → sửa điểm Bài 3 (I-DMS-04). cab_1004 f100 cả hai mắt nhắm → sửa nhãn `eye=closed` (I-DMS-06). Tôi đồng ý với cả hai kết luận.
+- **Chấm lại lô luyện bằng bản tích hợp:** precision 100%, recall 100% (26/26) phần bắt buộc. `report_CAB-B01.csv` trên fork khớp với lần chạy lại. Mọi ảnh dẫn trong `issue_list.csv` (46 dòng) đều tồn tại và không trùng mã issue.
+
 ## Điều rút ra
 
 Cờ I-B3-07 (`thu_tu_doc`, cab_1006 f122–188) cho thấy quy tắc đúng hình học vẫn có thể cờ một ca hợp lệ. Trên ảnh f150, sống mũi co ngắn ngang tầm mắt. Đối chiếu `frames.csv` thì `head=up` suốt f119–190, phủ trọn đoạn cờ, nên đây là mặt ngửa và tôi quyết định `hop_le`, không sửa. Nếu chạy lại, tôi sẽ cho quy tắc bỏ qua frame `head=up`, hoặc ghi rõ `head` vào `chi_tiet` để người kiểm thấy ngay.
