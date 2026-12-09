@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Hiểu cấu trúc manifest, người tham gia và kiểm chéo ma trận phủ dữ liệu của nhóm trưởng trên CAB-B01.","Ôn lại cách tính ma trận phủ thiếu theo thuộc tính và ánh sáng trước buổi Day 24."
+Synthetic & domain gap,Day 17–18,2,"Đã kiểm chéo quy tắc TODO-1/TODO-2 phân biệt dữ liệu synthetic không cần phiếu đồng ý và không đưa vào tập test.","Đọc lại các rủi ro domain gap khi pha trộn dữ liệu synthetic vào tập train."
+Pipeline & active learning,Day 19,2,"Nắm quy trình máy quét cờ kết hợp kiểm tay mẫu ngoài cờ để ước lượng precision và lỗi bỏ lọt trên lô CAB-B01.","Xem lại cách chọn mẫu đại diện khi triển khai QC trên lô dữ liệu lớn hơn."
+Road elements & SVM,Day 20,2,"Hiểu nguyên tắc đọc tài liệu chuẩn hóa mã lỗi và đối chiếu tọa độ hình học trên ảnh.","Ôn lại các bài học về quy ước nhãn không gian từ camera góc rộng."
+Gán nhãn DMS & OMS,Day 21–22,3,"Áp dụng chính xác quy ước Bài 1/2/4 trên ảnh camera trần (S1/S3 bên phải, L=trái ảnh=số lẻ) để xác nhận 15 issue OMS (I-014..I-028).","Rà soát lại các ca biên khó của DMS (EAR/MAR) sau khi Hưng và Ngọc ghép code."
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thiện TODO-6, TODO-7 và tuychon_oms_nang_cao trong src/kiem_cabin.py đạt 100% recall OMS trên CAB-L01 và xác nhận đủ 10/10 cờ OMS mức cao trên CAB-B01.","Phối hợp với nhóm trưởng soát lại số liệu Ô 4 khớp report_CAB-B01.csv sau khi ghép đủ 4 thành viên rồi nộp LMS."
