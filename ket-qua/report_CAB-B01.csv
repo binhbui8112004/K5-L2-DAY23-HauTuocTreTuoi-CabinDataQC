@@ -30,6 +30,23 @@ hoso,P002,split,ro_ri_nguoi,cao,Ô 3,"P002 xuất hiện ở cả test, train"
 hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,ô khau_trang × dem_ir: 7 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang × nang_gat: 0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang × ham: 8 clip thật < mục tiêu 10
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,ghế S2 belt=fastened nhưng thiếu mặt nạ diagonal
+oms,19,ann=131;132,mat_na_trung,cao,Bài 2,mặt nạ #131 và #132 trùng 92% diện tích mặt nạ nhỏ hơn
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,mặt nạ #146 phủ cổ tay Visible [10] của person #145
+oms,23,ann=160,pose_dao_lr,cao,Bài 4,pose #160 đảo L/R theo ảnh: vai x(7)=391.1>x(6)=219.1; hong x(13)=359.5>x(12)=247.9
+oms,26,ann=180,pose_occ_out,cao,Bài 4,pose #180 có điểm vừa occluded vừa outside: [14]
+oms,28,ann=194,pose_thieu_scope,cao,Bài 4,pose #194 chỉ 5/17 điểm Visible (còn mốc đầu) nhưng thiếu UNCERTAIN_SCOPE
+oms,31,ann=206,thieu_pose,cao,Bài 4,person #206 không có skeleton pose nào
 hoso,cab_2078.mp4,file+ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2 (+),"toạ độ không nhãn GPS: bãi thử 21.0131, 105.7768"
 hoso,tran.thi.binh_dms03.mp4,file+ghi_chu,danh_tinh_ten_nang_cao,cao,Ô 2 (+),tên dạng chữ thường trong tran.thi.binh_dms03.mp4
 hoso,cab_2276.mp4,file+ghi_chu,danh_tinh_bien_so,cao,Ô 2 (+),lộ biển số 30A-512.34 trong ghi_chu
+oms,3,ann=18,seat_theo_hong,tb,OMS (+),"trung điểm hông (640,319) ở S4 nhưng gán seat=S5"
+oms,10,ann=63,ghe_tre_khong_tre,thap,OMS (+),child_seat #63 (S3) không có nhãn person child — cần mở ảnh kiểm tra
+oms,15,ann=107,seat_theo_hong,tb,OMS (+),"trung điểm hông (638,320) ở S4 nhưng gán seat=S5"
+oms,15,ann=107;106,ghe_tre_lech,tb,OMS (+),person #107 (seat=S5) nằm trong child_seat #106 (seat=S4)
+oms,18,ann=128,ghe_tre_khong_tre,thap,OMS (+),child_seat #128 (S5) không có nhãn person child — cần mở ảnh kiểm tra
+oms,33,ann=219,belt_khong_can_cu,tb,OMS (+),"person #219 (S5) belt=fastened nhưng cả hai vai (6, 7) không Visible"
+oms,36,ann=237,ghe_tre_khong_tre,thap,OMS (+),child_seat #237 (S3) không có nhãn person child — cần mở ảnh kiểm tra
+oms,37,ann=242,ghe_tre_khong_tre,thap,OMS (+),child_seat #242 (S4) không có nhãn person child — cần mở ảnh kiểm tra
+oms,38,ann=246,seat_theo_hong,tb,OMS (+),"trung điểm hông (959,319) ở S3 nhưng gán seat=S4"
+oms,39,ann=257,ghe_tre_khong_tre,thap,OMS (+),child_seat #257 (S4) không có nhãn person child — cần mở ảnh kiểm tra
